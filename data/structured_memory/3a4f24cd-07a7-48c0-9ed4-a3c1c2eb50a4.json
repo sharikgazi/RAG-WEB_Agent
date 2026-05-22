@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": "2026-05-22T17:05:00.650105+00:00",
+    "base_query": "latest news about the DPDP Act in India",
+    "refined_query": "What are the most recent updates or news regarding the DPDP Act in India?",
+    "final_answer": "Here\u2019s the latest, most accurate information on recent developments regarding India\u2019s Digital Personal Data Protection (DPDP) Act, based on credible and up-to-date sources:\n\n---\n\n##  Data Protection Board of India (DPBI) Fully Established\n\n- On **May 15, 2026**, a report highlighted that the Indian government has formally constituted the **Data Protection Board of India (DPBI)**, fulfilling a key mandate of the DPDP Act. The DPBI will serve as the enforcement and adjudicatory authority under the",
+    "handler": "web_handler",
+    "score_percentage": 95,
+    "headline": "DPDP Act Implementation Progress",
+    "summary": "The Data Protection Board of India has been established, marking a significant step in the enforcement of the DPDP Act. A phased enforcement timeline is also in progress.",
+    "important_context": [
+      "DPBI constituted on May 15, 2026, with powers to impose penalties up to \u20b9250 crore.",
+      "Phased enforcement of DPDP Rules began in November 2025."
+    ]
+  }
+]

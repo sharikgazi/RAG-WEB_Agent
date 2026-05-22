@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": "2026-05-22T16:18:36.401706+00:00",
+    "base_query": "What does the policy say about passwords?",
+    "refined_query": "Can you provide details from the policy regarding password requirements and guidelines?",
+    "final_answer": "According to the data protection policy, employees are required to use strong passwords and must never share them. Additionally, passwords should be changed regularly to maintain security. These guidelines are part of the broader responsibility to keep all data secure by taking sensible precautions [1][2].",
+    "handler": "rag_handler",
+    "score_percentage": 85,
+    "headline": "Password Policy Guidelines",
+    "summary": "Employees must use strong passwords, avoid sharing them, and change them regularly to ensure data security.",
+    "important_context": [
+      "Strong passwords are mandatory.",
+      "Passwords should be changed regularly."
+    ]
+  }
+]

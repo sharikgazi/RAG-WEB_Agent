@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": "2026-05-22T17:17:44.561860+00:00",
+    "base_query": "What is the video about?",
+    "refined_query": "What is the content of the YouTube video with ID dQw4w9WgXcQ?",
+    "final_answer": "I could not find this in the available sources.",
+    "handler": "youtube_handler",
+    "score_percentage": 50,
+    "headline": "Video Content Inquiry",
+    "summary": "User is seeking information about a specific video but no sources are available.",
+    "important_context": [
+      "Handler: youtube_handler",
+      "No information found in available sources."
+    ]
+  }
+]

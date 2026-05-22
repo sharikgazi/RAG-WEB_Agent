@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": "2026-05-22T17:18:26.222857+00:00",
+    "base_query": "summarize this video in 2 sentences",
+    "refined_query": "What is the main content and message of the video with ID dQw4w9WgXcQ?",
+    "final_answer": "The video with ID dQw4w9WgXcQ features the song \"Never Gonna Give You Up\" by Rick Astley. The main content revolves around themes of unwavering commitment and loyalty in a romantic relationship. The lyrics express a promise to never abandon or hurt the partner, emphasizing feelings of love and reassurance. The repeated phrases highlight the singer's dedication, stating that he will never give up, let down, or desert the person he cares about. Overall, the message conveys a strong sense of devoti",
+    "handler": "youtube_handler",
+    "score_percentage": 90,
+    "headline": "Rick Astley's Commitment Anthem",
+    "summary": "The video features Rick Astley's song 'Never Gonna Give You Up,' which emphasizes unwavering loyalty and love in a romantic relationship. The lyrics convey a promise of emotional support and dedication to a partner.",
+    "important_context": [
+      "Song by Rick Astley",
+      "Themes of love and loyalty"
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": "2026-05-22T17:12:25.925538+00:00",
+    "base_query": "latest DPDP amendment news",
+    "refined_query": "What are the most recent amendments related to the Data Protection and Digital Privacy (DPDP) regulations?",
+    "final_answer": "Here is the most up-to-date information on the **latest amendments and implementation developments** related to India\u2019s **Digital Personal Data Protection (DPDP)** framework:\n\n---\n\n### 1. Digital Personal Data Protection (Amendment) Bill, 2025\n\n- **Introduced in Parliament:** The **Digital Personal Data Protection (Amendment) Bill, 2025 (No.\u202f38 of 2025)** was introduced to the Council of States (Rajya Sabha) on **5 December 2025**. It proposes amendments to the parent DPDP Act of 2023 to address",
+    "handler": "web_handler",
+    "score_percentage": 95,
+    "headline": "Latest on DPDP Amendment Bill 2025",
+    "summary": "The Digital Personal Data Protection (Amendment) Bill, 2025 was introduced in Parliament on December 5, 2025, to amend the DPDP Act of 2023. It is currently under deliberation.",
+    "important_context": [
+      "Introduced in Rajya Sabha on December 5, 2025",
+      "Addresses gaps in the DPDP Act of 2023"
+    ]
+  }
+]

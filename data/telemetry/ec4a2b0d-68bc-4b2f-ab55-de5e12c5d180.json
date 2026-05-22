@@ -1,0 +1,15 @@
+{
+  "request_id": "ec4a2b0d-68bc-4b2f-ab55-de5e12c5d180",
+  "session_id": "ee877a3c-2802-4121-9b47-c84e7d2b9ac6",
+  "route": "chat",
+  "started_at": "2026-05-22T15:15:51.761005+00:00",
+  "latency_ms": 3168.18,
+  "prompt_tokens": 72,
+  "completion_tokens": 87,
+  "total_tokens": 159,
+  "tool_calls": [
+    "direct_llm"
+  ],
+  "errors": [],
+  "status": "ok"
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "timestamp": "2026-05-22T17:33:53.348716+00:00",
+    "base_query": "search for current regulatory news",
+    "refined_query": "live web search for current external regulatory news",
+    "final_answer": "Below is a summary of the **latest external regulatory news**\u2014as of **May 22, 2026**\u2014across key sectors relevant to compliance. The information is sourced from authoritative, up-to-date publications. All citations follow each paragraph.\n\n---\n\n**1. Anti\u2011Money Laundering / Financial Crimes (AML/CFT)**  \nIn early April 2026, FinCEN and U.S. banking regulators (OCC, FDIC, NCUA) introduced sweeping proposed rules to modernize AML/CFT supervision. Key changes include mandatory enterprise\u2011wide risk ass",
+    "handler": "web_handler",
+    "score_percentage": 95,
+    "headline": "New AML/CFT Rules Proposed by U.S. Regulators",
+    "summary": "In April 2026, U.S. regulators proposed significant updates to AML/CFT supervision, emphasizing risk assessments and technology integration.",
+    "important_context": [
+      "Mandatory enterprise-wide risk assessments required.",
+      "Focus on program effectiveness over technical compliance."
+    ]
+  },
+  {
+    "timestamp": "2026-05-22T17:34:06.528609+00:00",
+    "base_query": "What does the policy say about passwords?",
+    "refined_query": "Can you provide details from the policy documents regarding password requirements and security measures?",
+    "final_answer": "According to the policy documents, the following password requirements and security measures are outlined:\n\n1. **Strong Passwords**: Employees must use strong passwords that should never be shared with others. This is crucial for maintaining the security of data ([1], [2]).\n\n2. **Data Protection**: When data is stored electronically, it must be protected from unauthorized access, accidental deletion, and malicious hacking attempts. This includes using strong passwords that are changed regularly ",
+    "handler": "rag_handler",
+    "score_percentage": 85,
+    "headline": "Password Policy Overview",
+    "summary": "The policy mandates strong passwords, regular changes, and data protection measures to ensure security.",
+    "important_context": [
+      "Passwords must be strong and not shared.",
+      "Screens must be locked when unattended."
+    ]
+  }
+]

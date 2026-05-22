@@ -1,0 +1,58 @@
+[
+  {
+    "timestamp": "2026-05-22T17:23:25.760019+00:00",
+    "base_query": "Information about Celebel Technologies",
+    "refined_query": "Can you provide current information and details about Celebel Technologies?",
+    "final_answer": "Here is the most current and accurate information available on **Celebal Technologies**, based on verified web sources:\n\n---\n\n##  Company Overview  \n- **Name & Type**: Celebal Technologies (also known as Celebal Technologies Private Limited) is a privately held IT services company headquartered in Jaipur, Rajasthan, India. It was incorporated on **13 October 2016** under CIN U72900RJ2016PTC056190 ([thecompanycheck.com](https://www.thecompanycheck.com/company/b/celebal-technologies/63te5yovq8pkjj",
+    "handler": "web_handler",
+    "score_percentage": 95,
+    "headline": "Overview of Celebal Technologies",
+    "summary": "Celebal Technologies is a privately held IT services company based in Jaipur, India, established in 2016. It operates globally, serving clients in various countries.",
+    "important_context": [
+      "Incorporated on 13 October 2016",
+      "Headquartered in Jaipur, Rajasthan, India"
+    ]
+  },
+  {
+    "timestamp": "2026-05-22T17:27:18.608585+00:00",
+    "base_query": "Tell me about the video with ID XYFFPB28XYQ.",
+    "refined_query": "What is the content of the YouTube video with ID XYFFPB28XYQ?",
+    "final_answer": "The YouTube video with ID **XYFFPB28XYQ** discusses various aspects of German working culture, highlighting its unique characteristics and challenges. Here\u2019s a summary of the key points covered in the video:\n\n1. **Work-Life Balance**: The video emphasizes the importance Germans place on respecting working hours and free time, which contributes to their reputation for work ethic and efficiency. It mentions that the typical working day is from 9 AM to 6 PM or 8 AM to 5 PM, with a minimum of 20 vac",
+    "handler": "youtube_handler",
+    "score_percentage": 95,
+    "headline": "Insights on German Working Culture",
+    "summary": "The video explores key aspects of German working culture, focusing on work-life balance and salary dynamics.",
+    "important_context": [
+      "Germans prioritize work-life balance with strict working hours.",
+      "Salaries are generally higher, but discussing them is sensitive."
+    ]
+  },
+  {
+    "timestamp": "2026-05-22T17:27:59.233870+00:00",
+    "base_query": "tell me about the task",
+    "refined_query": "What is the task related to the YouTube video with ID XYFFPB28XYQ?",
+    "final_answer": "The task related to the YouTube video with ID **XYFFPB28XYQ** is to summarize and explain the key points discussed in the video, which focuses on various aspects of German working culture. The video highlights topics such as work-life balance, salary dynamics, the gender pay gap, sick leave policies, and the impact of the pandemic on work practices. It also touches on generational perspectives regarding work and the current labor market trends in Germany. \n\nIf you need more specific details or i",
+    "handler": "youtube_handler",
+    "score_percentage": 90,
+    "headline": "Overview of German Working Culture",
+    "summary": "The video summarizes key aspects of German working culture, including work-life balance, salary dynamics, and the impact of the pandemic on work practices.",
+    "important_context": [
+      "Discusses the gender pay gap and sick leave policies.",
+      "Explores generational perspectives and current labor market trends."
+    ]
+  },
+  {
+    "timestamp": "2026-05-22T17:29:06.422812+00:00",
+    "base_query": "I upload a file and you have to tell me about the document I upload",
+    "refined_query": "Can you analyze and summarize the key themes and insights from the document I uploaded?",
+    "final_answer": "The task involves analyzing and summarizing the key themes and insights from the YouTube video with ID **XYFFPB28XYQ**, which focuses on German working culture. Here\u2019s a breakdown of the main themes:\n\n1. **Work-Life Balance**: The video highlights the significance of maintaining a healthy work-life balance in Germany. Germans typically adhere to their working hours, which contributes to their efficiency and productivity. The culture encourages taking vacation days without guilt, with a minimum o",
+    "handler": "youtube_handler",
+    "score_percentage": 90,
+    "headline": "Insights on German Working Culture",
+    "summary": "The video explores key aspects of German work culture, emphasizing work-life balance and salary dynamics.",
+    "important_context": [
+      "Work-life balance is prioritized, with a minimum of 20 vacation days.",
+      "Salaries are generally higher, especially in the public sector, but discussing them is sensitive."
+    ]
+  }
+]

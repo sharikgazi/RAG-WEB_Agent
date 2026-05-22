@@ -1,0 +1,17 @@
+{
+  "request_id": "0a42180d-2836-42f3-b505-0cf828de40ff",
+  "session_id": "e1ed83eb-5240-4255-a120-3da62c7b7d11",
+  "route": "youtube_handler",
+  "started_at": "2026-05-22T16:22:30.273054+00:00",
+  "latency_ms": 5357.79,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "tool_calls": [
+    "youtube_handler_attempt_1"
+  ],
+  "errors": [
+    "Traceback (most recent call last):\n  File \"/Users/achintyamishra/Documents/Celebal_Technology/assistant.py\", line 126, in chat\n    handler_result = self._run_handler(\n        handler=handler,\n    ...<3 lines>...\n        conversation_context=conversation_context,\n    )\n  File \"/Users/achintyamishra/Documents/Celebal_Technology/assistant.py\", line 71, in _run_handler\n    return process_youtube_query(\n        video_id=video_id,\n        refined_query=refined_query,\n        conversation_context=conversation_context,\n    )\n  File \"/Users/achintyamishra/Documents/Celebal_Technology/youtube_handler.py\", line 67, in process_youtube_query\n    vector_store = build_transcript_vector_store(video_id)\n  File \"/Users/achintyamishra/Documents/Celebal_Technology/youtube_handler.py\", line 43, in build_transcript_vector_store\n    transcript = fetch_transcript(video_id)\n  File \"/Users/achintyamishra/Documents/Celebal_Technology/youtube_handler.py\", line 21, in fetch_transcript\n    entries = YouTubeTranscriptApi.get_transcript(video_id)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: type object 'YouTubeTranscriptApi' has no attribute 'get_transcript'\n"
+  ],
+  "status": "error"
+}

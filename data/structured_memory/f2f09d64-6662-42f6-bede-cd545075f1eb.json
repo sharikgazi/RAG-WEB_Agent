@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": "2026-05-22T17:40:21.790634+00:00",
+    "base_query": "How does Amazon conduct its hiring process?",
+    "refined_query": "What is the hiring process at Amazon, including the steps and criteria they use?",
+    "final_answer": "Here\u2019s an up-to-date, thoroughly sourced breakdown of Amazon\u2019s hiring process, detailing the general stages, evaluation criteria, and role-specific nuances.\n\n---\n\n##  1. Job Application & Initial Screening\n\n- **Application Submission**  \n  Candidates apply via Amazon.jobs, tailoring their resume to reflect relevant **Leadership Principles** and keywords from the job description to pass Amazon\u2019s screening systems ([aboutamazon.com](https://www.aboutamazon.com/news/workplace/amazon-interview-guide",
+    "handler": "web_handler",
+    "score_percentage": 95,
+    "headline": "Overview of Amazon's Hiring Process",
+    "summary": "Amazon's hiring process involves multiple stages, including application submission, initial screening, and role-specific assessments. Candidates are evaluated based on their alignment with Leadership Principles.",
+    "important_context": [
+      "Candidates must tailor resumes to reflect relevant Leadership Principles.",
+      "Some roles require online assessments for pre-screening."
+    ]
+  }
+]

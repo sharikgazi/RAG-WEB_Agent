@@ -1,0 +1,15 @@
+{
+  "request_id": "281abe80-2037-4d8c-a58f-1f0d4d1882b0",
+  "session_id": "ee877a3c-2802-4121-9b47-c84e7d2b9ac6",
+  "route": "rag",
+  "started_at": "2026-05-22T15:15:46.631542+00:00",
+  "latency_ms": 5132.44,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "tool_calls": [
+    "rag_retrieval"
+  ],
+  "errors": [],
+  "status": "ok"
+}

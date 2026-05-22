@@ -1,0 +1,17 @@
+{
+  "request_id": "fe27d437-82ac-4156-967a-e27b43a2da6a",
+  "session_id": "f3635885-246b-44a8-9d5c-a8e1f8098cd3",
+  "route": "youtube_handler",
+  "started_at": "2026-05-22T17:24:54.196705+00:00",
+  "latency_ms": 2300.62,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "tool_calls": [
+    "youtube_handler_attempt_1"
+  ],
+  "errors": [
+    "Traceback (most recent call last):\n  File \"/Users/achintyamishra/Documents/Celebal_Technology/assistant.py\", line 134, in chat\n    handler_result = self._run_handler(\n        handler=handler,\n    ...<3 lines>...\n        conversation_context=conversation_context,\n    )\n  File \"/Users/achintyamishra/Documents/Celebal_Technology/assistant.py\", line 71, in _run_handler\n    raise ValueError(\"youtube_handler selected but no video id found.\")\nValueError: youtube_handler selected but no video id found.\n"
+  ],
+  "status": "error"
+}

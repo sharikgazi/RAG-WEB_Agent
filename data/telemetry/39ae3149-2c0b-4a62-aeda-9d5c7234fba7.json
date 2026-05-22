@@ -1,0 +1,17 @@
+{
+  "request_id": "39ae3149-2c0b-4a62-aeda-9d5c7234fba7",
+  "session_id": "fe4bbc88-8244-4593-80bb-d0351bf598db",
+  "route": "youtube_handler",
+  "started_at": "2026-05-22T17:17:23.715320+00:00",
+  "latency_ms": 20859.14,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "tool_calls": [
+    "youtube_handler_attempt_1",
+    "youtube_handler_attempt_2",
+    "youtube_handler_attempt_3"
+  ],
+  "errors": [],
+  "status": "ok"
+}

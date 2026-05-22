@@ -1,0 +1,10 @@
+python-dotenv
+openai
+pypdf
+python-docx
+fastapi
+uvicorn
+pydantic
+requests
+youtube-transcript-api>=1.0.0
+streamlit
