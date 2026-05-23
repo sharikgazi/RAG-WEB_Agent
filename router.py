@@ -2,7 +2,7 @@ import json
 import re
 from typing import Dict, List, Optional
 
-from config import CHAT_MODEL, client
+from config import CHAT_MODEL, client, organization_context
 from memory import ConversationMemory
 
 
@@ -30,15 +30,15 @@ def route_query(
         f"{item['role']}: {item['content']}" for item in history
     )
 
-    system_prompt = """
-You are an intent router for ACME Industries' compliance assistant.
+    system_prompt = f"""
+You are an intent router for an enterprise knowledge assistant.{organization_context()}
 Choose exactly one route:
-- rag: questions about internal policies, uploaded documents, retention, vendors, HR records, ISO, DPDP internal policy text
+- rag: questions about uploaded documents, internal guidelines, and indexed files
 - youtube: user wants to analyze a YouTube video (URL may be in history)
-- web: needs current/external/live regulatory news (latest amendment, yesterday's circular, SEBI announcement)
-- chat: greetings, general explanations, or questions not needing retrieval or web
+- web: needs current or external regulatory news
+- chat: greetings or general explanations not needing retrieval or web
 
-Return JSON only: {"route":"...", "reason":"..."}
+Return JSON only: {{"route":"...", "reason":"..."}}
 If user uploaded a document in this session and asks about "this document" or "the file", use rag.
 """
 

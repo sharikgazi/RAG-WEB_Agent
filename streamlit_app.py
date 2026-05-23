@@ -1,5 +1,5 @@
 """
-ACME Compliance Assistant — Streamlit UI
+Streamlit UI for the enterprise knowledge assistant.
 Run: streamlit run streamlit_app.py
 """
 
@@ -9,24 +9,24 @@ from pathlib import Path
 import streamlit as st
 
 from assistant import ComplianceAssistant
-from config import OPENAI_API_KEY, PROJECT_ROOT, UPLOAD_DIR
+from config import APP_TITLE, OPENAI_API_KEY, ORGANIZATION_LABEL, PROJECT_ROOT, UPLOAD_DIR
 from scoring import score_label
 
-DEFAULT_CORPUS = PROJECT_ROOT / "Sample data protection policy.pdf"
+DEFAULT_SAMPLE_DOC = PROJECT_ROOT / "Sample data protection policy.pdf"
 ALLOWED_TYPES = ["pdf", "docx", "txt"]
 
 HANDLER_OPTIONS = {
-    "auto": "🤖 Auto (detect from query)",
-    "rag_handler": "📄 Documents (RAG)",
-    "youtube_handler": "▶️ YouTube",
-    "web_handler": "🌐 Web Research",
+    "auto": "Auto (detect from query)",
+    "rag_handler": "Documents (RAG)",
+    "youtube_handler": "YouTube",
+    "web_handler": "Web research",
 }
 
 HANDLER_PLACEHOLDERS = {
-    "auto": "Ask anything — handler is chosen automatically…",
-    "rag_handler": "Ask about uploaded documents or policy corpus…",
-    "youtube_handler": "Paste YouTube URL + your question…",
-    "web_handler": "Ask for latest news, amendments, live regulatory updates…",
+    "auto": "Ask about your documents, a YouTube link, or live web information...",
+    "rag_handler": "Ask about content in your uploaded or indexed documents...",
+    "youtube_handler": "Paste a YouTube URL and your question...",
+    "web_handler": "Ask for latest external updates or information not in your files...",
 }
 
 
@@ -36,7 +36,7 @@ def init_session_state() -> None:
     if "messages" not in st.session_state:
         st.session_state.messages = []
     if "assistant" not in st.session_state:
-        corpus_paths = [str(DEFAULT_CORPUS)] if DEFAULT_CORPUS.exists() else []
+        corpus_paths = []
         st.session_state.assistant = ComplianceAssistant(corpus_paths=corpus_paths)
     if "last_upload_id" not in st.session_state:
         st.session_state.last_upload_id = None
@@ -46,22 +46,16 @@ def init_session_state() -> None:
 
 def score_badge(percentage: float) -> str:
     label = score_label(percentage)
-    if percentage >= 70:
-        icon = "🟢"
-    elif percentage >= 50:
-        icon = "🟡"
-    else:
-        icon = "🔴"
-    return f"{icon} **{percentage}%** — {label}"
+    return f"Confidence: {percentage}% ({label})"
 
 
 def handler_badge(handler: str) -> str:
     mapping = {
-        "rag_handler": "🟢 RAG Handler",
-        "youtube_handler": "🔴 YouTube Handler",
-        "web_handler": "🔵 Web Handler (OpenAI web_search)",
+        "rag_handler": "Handler: Document search (RAG)",
+        "youtube_handler": "Handler: YouTube transcript",
+        "web_handler": "Handler: Web research",
     }
-    return mapping.get(handler, handler)
+    return mapping.get(handler, f"Handler: {handler}")
 
 
 def save_uploaded_file(uploaded_file, prefix: str) -> Path:
@@ -72,45 +66,44 @@ def save_uploaded_file(uploaded_file, prefix: str) -> Path:
 
 
 def render_handler_tabs() -> str:
-    """Four tabs: Auto + 3 handlers. Returns active handler_mode key."""
     tab_auto, tab_rag, tab_youtube, tab_web = st.tabs(
-        ["🤖 Auto", "📄 RAG", "▶️ YouTube", "🌐 Web"]
+        ["Auto", "Documents", "YouTube", "Web"]
     )
 
     with tab_auto:
         st.markdown(
-            "**Auto mode** — the engine picks the handler from your question:\n"
-            "- Policy / uploaded files → RAG\n"
-            "- YouTube URL → YouTube\n"
-            "- Latest news / amendments → Web"
+            "**Auto** selects a handler from your question:\n"
+            "- Indexed or uploaded files: Documents\n"
+            "- YouTube URL: YouTube\n"
+            "- External live information: Web"
         )
         if st.button("Use Auto mode", key="btn_auto", use_container_width=True):
             st.session_state.handler_mode = "auto"
 
     with tab_rag:
         st.markdown(
-            "**RAG handler** — questions about ingested PDF/DOCX/TXT and session uploads."
+            "**Documents** answers from your indexed PDF, DOCX, and TXT files."
         )
-        if st.button("Use RAG handler", key="btn_rag", use_container_width=True):
+        if st.button("Use Documents handler", key="btn_rag", use_container_width=True):
             st.session_state.handler_mode = "rag_handler"
 
     with tab_youtube:
         st.markdown(
-            "**YouTube handler** — paste a video URL; transcript is chunked and searched."
+            "**YouTube** uses the video transcript (captions required)."
         )
         if st.button("Use YouTube handler", key="btn_youtube", use_container_width=True):
             st.session_state.handler_mode = "youtube_handler"
 
     with tab_web:
         st.markdown(
-            "**Web handler** — live search via OpenAI `web_search` (20–60s)."
+            "**Web** uses live search (may take 20 to 60 seconds)."
         )
         if st.button("Use Web handler", key="btn_web", use_container_width=True):
             st.session_state.handler_mode = "web_handler"
 
     mode = st.session_state.handler_mode
     label = HANDLER_OPTIONS.get(mode, mode)
-    st.info(f"**Active handler:** {label}")
+    st.info(f"Active handler: {label}")
     return mode
 
 
@@ -119,27 +112,29 @@ def render_assistant_meta(result: dict) -> None:
     routing_mode = result.get("routing_mode", "auto")
 
     if routing_mode == "manual":
-        st.caption(f"🎛️ **Manual** — you selected `{result.get('user_selected_handler')}`")
+        st.caption(
+            f"Manual selection: {result.get('user_selected_handler')}"
+        )
     else:
         detected = result.get("auto_detected_handler") or handler
-        st.caption(f"🤖 **Auto-detected** → `{detected}`")
+        st.caption(f"Auto-detected handler: {detected}")
 
     st.caption(handler_badge(handler))
     st.caption(score_badge(result.get("final_score_percentage", 0)))
 
     if result.get("headline_summary"):
-        st.info(f"**{result['headline_summary']}**")
+        st.info(result["headline_summary"])
 
     if result.get("is_followup"):
-        st.caption("↩️ Follow-up question detected")
+        st.caption("Follow-up question (uses prior session context)")
 
     with st.expander("Refined queries"):
         st.json(result.get("refined_queries", {}))
 
-    with st.expander("Attempts (scoring + retry loop)"):
+    with st.expander("Attempts"):
         for attempt in result.get("attempts", []):
             st.markdown(
-                f"**Attempt {attempt['attempt_number']}** — "
+                f"Attempt {attempt['attempt_number']}: "
                 f"{attempt['score_percentage']}% ({attempt['score_label']})"
             )
             st.caption(f"Query used: {attempt['query_used']}")
@@ -151,10 +146,10 @@ def render_assistant_meta(result: dict) -> None:
         with st.expander("Citations"):
             st.markdown(citations)
 
-    with st.expander("Structured memory"):
+    with st.expander("Session memory"):
         st.json(result.get("memory_object", {}))
 
-    with st.expander("Full JSON response"):
+    with st.expander("Response JSON"):
         st.json({
             k: v
             for k, v in result.items()
@@ -174,7 +169,7 @@ def render_sidebar() -> None:
 
     with st.sidebar:
         st.header("Session")
-        st.caption(f"ID: `{st.session_state.session_id[:8]}...`")
+        st.caption(f"ID: {st.session_state.session_id[:8]}...")
 
         if st.button("New conversation", use_container_width=True):
             old_id = st.session_state.session_id
@@ -188,31 +183,43 @@ def render_sidebar() -> None:
             st.rerun()
 
         st.divider()
-        st.subheader("Corpus (policy library)")
+        st.subheader("Document library")
+        st.caption("Index files once; all sessions can query the shared corpus.")
 
-        corpus_file = st.file_uploader("Ingest into corpus", type=ALLOWED_TYPES, key="corpus_uploader")
-        if st.button("Index corpus file", use_container_width=True, disabled=corpus_file is None):
+        corpus_file = st.file_uploader(
+            "Add document to library",
+            type=ALLOWED_TYPES,
+            key="corpus_uploader",
+        )
+        if st.button("Index file", use_container_width=True, disabled=corpus_file is None):
             path = save_uploaded_file(corpus_file, "corpus")
-            with st.spinner("Indexing corpus..."):
+            with st.spinner("Indexing..."):
                 result = assistant.ingest_corpus(str(path))
             st.success(f"Indexed {result['chunks_indexed']} chunks")
             st.rerun()
 
-        if DEFAULT_CORPUS.exists():
+        if DEFAULT_SAMPLE_DOC.exists():
             if len(assistant.vector_store.corpus) == 0 and st.button(
-                "Load sample policy PDF", use_container_width=True
+                "Load bundled sample document",
+                use_container_width=True,
             ):
-                with st.spinner("Loading sample..."):
-                    result = assistant.ingest_corpus(str(DEFAULT_CORPUS))
+                with st.spinner("Indexing sample..."):
+                    result = assistant.ingest_corpus(str(DEFAULT_SAMPLE_DOC))
                 st.success(f"Loaded {result['chunks_indexed']} chunks")
                 st.rerun()
-            st.metric("Corpus chunks", len(assistant.vector_store.corpus))
+
+        st.metric("Indexed chunks", len(assistant.vector_store.corpus))
 
         st.divider()
-        st.subheader("Mid-conversation upload")
+        st.subheader("Chat upload")
+        st.caption("Attach a file for this conversation only (no full library re-index).")
 
-        session_file = st.file_uploader("Upload for this chat", type=ALLOWED_TYPES, key="session_uploader")
-        if st.button("Attach to session", use_container_width=True, disabled=session_file is None):
+        session_file = st.file_uploader(
+            "Attach file for this chat only",
+            type=ALLOWED_TYPES,
+            key="session_uploader",
+        )
+        if st.button("Attach file", use_container_width=True, disabled=session_file is None):
             path = save_uploaded_file(session_file, st.session_state.session_id[:8])
             with st.spinner("Indexing upload..."):
                 result = assistant.upload_document(
@@ -220,7 +227,13 @@ def render_sidebar() -> None:
                     file_path=str(path),
                 )
             st.session_state.last_upload_id = result["upload_id"]
-            st.success(f"Attached {session_file.name} — {result['chunks_indexed']} chunks")
+            st.success(
+                f"Attached {session_file.name} ({result['chunks_indexed']} chunks)"
+            )
+
+        if ORGANIZATION_LABEL:
+            st.divider()
+            st.caption(f"Deployment label: {ORGANIZATION_LABEL}")
 
 
 def render_chat(handler_mode: str) -> None:
@@ -241,10 +254,9 @@ def render_chat(handler_mode: str) -> None:
             st.markdown(prompt)
 
         with st.chat_message("assistant"):
-            mode_label = "Auto-detect" if handler_mode == "auto" else handler_mode
-            handler_hint = "web/YouTube may take 20–60 seconds"
+            mode_label = "Auto" if handler_mode == "auto" else HANDLER_OPTIONS.get(handler_mode, handler_mode)
             with st.spinner(
-                f"[{mode_label}] Routing → handler → scoring (up to 3 attempts). {handler_hint}..."
+                f"{mode_label}: routing and scoring (up to 3 attempts; web/YouTube may take longer)..."
             ):
                 result = assistant.chat(
                     session_id=st.session_state.session_id,
@@ -254,11 +266,11 @@ def render_chat(handler_mode: str) -> None:
 
             answer = result.get("final_answer") or result.get("answer") or ""
             if not answer.strip():
-                st.warning("Empty response from handler. Check error details below.")
-                answer = "No answer returned. See error/telemetry below."
+                st.warning("No answer text returned. See details below.")
+                answer = "No answer returned."
 
             if result.get("error"):
-                st.error(f"Handler error: {result['error']}")
+                st.error(result["error"])
 
             st.markdown(answer)
             render_assistant_meta(result)
@@ -272,21 +284,23 @@ def render_chat(handler_mode: str) -> None:
 
 def main() -> None:
     st.set_page_config(
-        page_title="Compliance Assistant",
-        page_icon="⚖️",
+        page_title=APP_TITLE,
         layout="wide",
     )
 
     init_session_state()
 
-    st.title("⚖️ Compliance Assistant")
+    st.title(APP_TITLE)
+    if ORGANIZATION_LABEL:
+        st.caption(ORGANIZATION_LABEL)
     st.markdown(
-        "Use **handler tabs** to force RAG / YouTube / Web, or stay on **Auto** "
-        "to let the engine detect the right handler from your question."
+        "Upload your organization's documents, guidelines, and rules. "
+        "Answers are grounded in your indexed content, YouTube transcripts, or live web search. "
+        "Use handler tabs to override routing, or leave **Auto** to detect the best handler."
     )
 
     if not OPENAI_API_KEY:
-        st.error("Set `OPENAI_API_KEY` in `touch.env` or `.env`.")
+        st.error("Set OPENAI_API_KEY in touch.env or .env before continuing.")
         st.stop()
 
     render_sidebar()

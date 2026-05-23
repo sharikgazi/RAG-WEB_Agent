@@ -1,17 +1,17 @@
 import json
 from typing import Any, Dict, List, Optional
 
-from config import CHAT_MODEL, client
+from config import CHAT_MODEL, client, organization_context
 from router import extract_youtube_id
 
 
-ROUTING_SYSTEM = """
-You are an intelligent Query Routing and Refinement Engine for ACME Industries.
+ROUTING_SYSTEM = f"""
+You are an intelligent Query Routing and Refinement Engine for an enterprise knowledge platform.{organization_context()}
 
 Handlers (choose exactly one):
-- "rag_handler": uploaded files, policy documents, internal corpus, follow-ups about prior document answers
+- "rag_handler": uploaded files, internal documents, guidelines, and indexed corpus; follow-ups about prior document answers
 - "youtube_handler": YouTube URL present or question needs video transcript knowledge
-- "web_handler": current/live/external information — latest amendments, news today, regulator announcements, SEBI/DPDP updates not in uploaded documents
+- "web_handler": current or external information not available in uploaded documents
 
 Tasks:
 1. Understand the user's query using history and memory headlines.
@@ -22,14 +22,14 @@ Tasks:
 
 Rules:
 - If YouTube URL in query or recent history about a video, use youtube_handler.
-- If query needs live/current/external web info (latest, yesterday, today, news, amendment, circular, announced), use web_handler.
-- If query references uploaded file / "this document" / prior policy answer, use rag_handler with scope "upload" when upload is active.
-- Otherwise use rag_handler for internal policy/compliance document questions.
-- For follow-ups ("explain more", "what about EU", "compare previous"), rewrite refined_query_gen_1 to include missing context from memory — never lose history.
+- If query needs live or external web information (latest updates, news, announcements), use web_handler.
+- If query references uploaded file / "this document" / prior document answer, use rag_handler with scope "upload" when upload is active.
+- Otherwise use rag_handler for questions answerable from uploaded organizational documents.
+- For follow-ups ("explain more", "what about this", "compare previous"), rewrite refined_query_gen_1 to include missing context from memory.
 - Keep refined query concise but semantically complete.
 
 Return JSON only:
-{
+{{
   "base_query": "",
   "selected_handler": "rag_handler|youtube_handler|web_handler",
   "is_followup": false,
@@ -37,7 +37,7 @@ Return JSON only:
   "scope": "all|upload|corpus",
   "youtube_id": "",
   "intent": "new|followup|continuation"
-}
+}}
 """
 
 
@@ -52,7 +52,7 @@ def plan_query(
     forced_handler: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
-    forced_handler: None or 'auto' → auto-detect; else manual override.
+    forced_handler: None or 'auto' for auto-detect; else manual override.
     """
     if forced_handler and forced_handler != "auto":
         routing = refine_query_for_handler(
@@ -104,7 +104,7 @@ def refine_query_for_handler(
     )
 
     handler_hints = {
-        "rag_handler": "Focus on uploaded documents and internal policy corpus.",
+        "rag_handler": "Focus on uploaded documents and the indexed document library.",
         "youtube_handler": "Focus on YouTube video transcript content. User should include a URL.",
         "web_handler": "Focus on live web search for current/external regulatory news.",
     }
@@ -249,7 +249,7 @@ def refine_for_retry(
     gen_key = f"refined_query_gen_{attempt_number}"
     prompt = f"""
 Improve the refined query for attempt {attempt_number} (max 3).
-Previous refined query scored {previous_score}% — needs better retrieval, web search terms, or clarity.
+Previous refined query scored {previous_score}% and needs better retrieval, web search terms, or clarity.
 
 Base query: {base_query}
 Previous refined query: {previous_refined_query}
@@ -383,7 +383,7 @@ def _needs_web_search(query: str) -> bool:
         "announced",
         "announcement",
         "circular",
-        "sebi",
+        "regulation",
         "current",
         "live",
         "web",

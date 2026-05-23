@@ -1,0 +1,15 @@
+{
+  "request_id": "c074eba3-164e-422a-9b04-9e43ebc7753a",
+  "session_id": "2ab255f4-7031-4e1d-8f37-a20520331791",
+  "route": "web_handler",
+  "started_at": "2026-05-22T18:19:03.015528+00:00",
+  "latency_ms": 17040.09,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "tool_calls": [
+    "web_handler_attempt_1"
+  ],
+  "errors": [],
+  "status": "ok"
+}

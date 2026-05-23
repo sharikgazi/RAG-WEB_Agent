@@ -1,0 +1,44 @@
+[
+  {
+    "timestamp": "2026-05-22T18:19:20.019534+00:00",
+    "base_query": "What job roles is Amazon hiring for right now?",
+    "refined_query": "What are the current job openings and roles that Amazon is hiring for?",
+    "final_answer": "Here\u2019s a snapshot of what Amazon is hiring for **right now**, across various departments and locations, as of **May 22, 2026**. All details are based on current, publicly available postings on Amazon\u2019s official sites and verified listings:\n\n---\n\n##  Fulfillment & Warehouse Roles\n\n- Amazon is actively recruiting for a wide range of **warehouse and fulfillment center positions** across the U.S. These include roles such as **Picker, Packer, Stower, Sorter, Inventory Control Associate, Returns Proce",
+    "handler": "web_handler",
+    "score_percentage": 95,
+    "headline": "Current Amazon Job Openings",
+    "summary": "Amazon is hiring for various warehouse and fulfillment roles across the U.S., offering competitive pay and immediate benefits.",
+    "important_context": [
+      "Hiring as of May 22, 2026",
+      "Roles include Picker, Packer, and Forklift Operator"
+    ]
+  },
+  {
+    "timestamp": "2026-05-22T18:25:22.150560+00:00",
+    "base_query": "YouTube video link provided",
+    "refined_query": "What is the content of the YouTube video with ID 96jN2OCOfLs?",
+    "final_answer": "The YouTube video with ID 96jN2OCOfLs discusses the evolving landscape of artificial intelligence (AI) and its implications for software development and hiring practices. The speaker reflects on the transition from traditional programming paradigms to new approaches enabled by large language models (LLMs).\n\nKey points from the video include:\n\n1. **Verifiability and Model Performance**: The speaker explores the concept of \"jaggedness\" in AI models, where they perform inconsistently on certain tas",
+    "handler": "youtube_handler",
+    "score_percentage": 90,
+    "headline": "AI's Impact on Software Development",
+    "summary": "The video explores the evolving role of AI in software development and hiring, emphasizing the shift from traditional programming to approaches driven by large language models.",
+    "important_context": [
+      "AI models exhibit inconsistent performance, raising concerns about their training data.",
+      "Human oversight remains crucial in AI applications due to model unpredictability."
+    ]
+  },
+  {
+    "timestamp": "2026-05-22T18:26:50.417625+00:00",
+    "base_query": "what are the best hiring practices for AI Engineer",
+    "refined_query": "What are effective hiring practices for recruiting AI Engineers?",
+    "final_answer": "Effective hiring practices for recruiting AI engineers, as discussed in the video, should adapt to the evolving landscape of AI and the skills required in this new paradigm. Here are the key recommendations:\n\n1. **Project-Based Evaluation**: Instead of traditional problem-solving puzzles, hiring processes should focus on candidates' ability to implement large projects. For example, candidates could be tasked with building a complex application, such as a secure Twitter clone, to demonstrate thei",
+    "handler": "youtube_handler",
+    "score_percentage": 85,
+    "headline": "Best Practices for Hiring AI Engineers",
+    "summary": "Effective hiring for AI engineers should focus on project-based evaluations and tool utilization skills. This approach ensures candidates can demonstrate their practical abilities in real-world scenarios.",
+    "important_context": [
+      "Focus on candidates' ability to implement large projects.",
+      "Evaluate how well candidates leverage AI tools and technologies."
+    ]
+  }
+]

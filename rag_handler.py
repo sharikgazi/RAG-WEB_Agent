@@ -33,7 +33,7 @@ class RAGHandler:
                 conversation_context=conversation_context,
             )
             answer = completion.choices[0].message.content
-            citations = "No document chunks retrieved — general knowledge response."
+            citations = "No document chunks retrieved; general knowledge response."
 
         return {
             "answer": answer,

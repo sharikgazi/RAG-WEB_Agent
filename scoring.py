@@ -20,7 +20,7 @@ def score_answer(
     citations: str = "",
 ) -> Dict:
     prompt = f"""
-You are an answer quality evaluator for a compliance assistant.
+You are an answer quality evaluator for an enterprise knowledge assistant.
 
 Score how well the answer addresses the user question using available context.
 
@@ -37,9 +37,9 @@ Return JSON only:
 }}
 
 Scoring guide:
-- 70-100: Highly Correct — complete, accurate, well grounded
-- 50-69: Partially Correct — some gaps or weak grounding
-- Below 50: Low Confidence — missing, wrong, or not grounded
+- 70-100: Highly Correct (complete, accurate, well grounded)
+- 50-69: Partially Correct (some gaps or weak grounding)
+- Below 50: Low Confidence (missing, wrong, or not grounded)
 """
 
     response = client.chat.completions.create(

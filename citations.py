@@ -23,6 +23,6 @@ def format_citations(citations: List[Dict]) -> str:
         formatted.append(
             f"[Source {citation['source_id']}] "
             f"{citation.get('source')} (doc: {citation.get('doc_id')}, "
-            f"score: {citation.get('score')}) — {citation['text']}"
+            f"score: {citation.get('score')}) - {citation['text']}"
         )
     return "\n\n".join(formatted)

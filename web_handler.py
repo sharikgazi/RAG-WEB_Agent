@@ -1,10 +1,8 @@
-"""
-Web handler — OpenAI Responses API with built-in web_search tool.
-"""
+"""Web handler using OpenAI Responses API with web_search."""
 
 from typing import Any, Dict, List, Optional
 
-from config import WEB_SEARCH_MODEL, client
+from config import WEB_SEARCH_MODEL, client, organization_context
 
 
 def _extract_sources(response: Any) -> List[Dict[str, str]]:
@@ -47,7 +45,7 @@ def _format_citations(sources: List[Dict[str, str]]) -> str:
     if not sources:
         return "[Web] Sources retrieved via OpenAI web search (inline in answer)."
     return "\n".join(
-        f"[Web] {source.get('title', 'Source')} — {source.get('url', '')}"
+        f"[Web] {source.get('title', 'Source')} - {source.get('url', '')}"
         for source in sources
     )
 
@@ -58,8 +56,8 @@ def process_web_query(
     base_query: Optional[str] = None,
 ) -> Dict[str, Any]:
     prompt_parts = [
-        "You are ACME Industries' compliance research assistant.",
-        "Use live web search to answer with accurate, current information.",
+        "You are an enterprise research assistant.",
+        f"Use live web search to answer with accurate, current information.{organization_context()}",
         "Cite sources clearly in the answer.",
     ]
 

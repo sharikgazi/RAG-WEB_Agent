@@ -237,10 +237,11 @@ class ComplianceAssistant:
             self.telemetry.record_error(telemetry, error)
             failed_handler = telemetry.route or "unknown_handler"
             fallback = (
-                f"**Handler `{failed_handler}` failed:** {error}\n\n"
+                f"Handler `{failed_handler}` failed: {error}\n\n"
                 "Tips:\n"
-                "- **YouTube:** use a video with captions enabled; include full URL.\n"
-                "- **Web:** set `WEB_SEARCH_MODEL=gpt-4o` in touch.env (web_search tool).\n"
+                "- YouTube: use a video with captions and include the full URL.\n"
+                "- Web: set WEB_SEARCH_MODEL=gpt-4o in touch.env.\n"
+                "- Documents: index files in the library or attach a document to the chat.\n"
                 "- Retry or rephrase your question."
             )
             chat_memory.add_message("user", query)

@@ -6,25 +6,28 @@ from fastapi import FastAPI, File, Form, UploadFile
 from pydantic import BaseModel
 
 from assistant import ComplianceAssistant
-from config import PROJECT_ROOT
+import os
 
-DEFAULT_CORPUS = PROJECT_ROOT / "Sample data protection policy.pdf"
+from config import APP_TITLE, PROJECT_ROOT
+
+_initial = os.getenv("INITIAL_CORPUS_PATH", "").strip()
+_initial_paths = (
+    [_initial] if _initial and Path(_initial).exists() else []
+)
 
 app = FastAPI(
-    title="ACME Compliance Assistant",
-    description="Enterprise Policy & Compliance Assistant — Round 1 assessment",
+    title=APP_TITLE,
+    description="Multi-tenant enterprise knowledge assistant API",
     version="1.0.0",
 )
 
-assistant = ComplianceAssistant(
-    corpus_paths=[str(DEFAULT_CORPUS)] if DEFAULT_CORPUS.exists() else None
-)
+assistant = ComplianceAssistant(corpus_paths=_initial_paths or None)
 
 
 class ChatRequest(BaseModel):
     session_id: Optional[str] = None
     message: str
-    forced_handler: Optional[str] = None  # auto | rag_handler | youtube_handler | web_handler
+    forced_handler: Optional[str] = None
 
 
 class ChatResponse(BaseModel):

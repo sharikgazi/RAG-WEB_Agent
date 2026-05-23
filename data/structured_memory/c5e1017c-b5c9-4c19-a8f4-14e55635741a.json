@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": "2026-05-22T18:07:48.084880+00:00",
+    "base_query": "tell me about this document and its contents",
+    "refined_query": "What information does this document contain?",
+    "final_answer": "The document contains a data protection policy for G E Betterton & Co Ltd, outlining how personal data must be collected, handled, and stored to comply with data protection laws and protect the rights of individuals. Key sections include:\n\n1. **Introduction**: Describes the need for gathering and using personal information about individuals such as customers, suppliers, and employees.\n\n2. **Purpose of the Policy**: Ensures compliance with data protection law, protects individual rights, and miti",
+    "handler": "rag_handler",
+    "score_percentage": 95,
+    "headline": "Data Protection Policy Overview",
+    "summary": "This document outlines G E Betterton & Co Ltd's data protection policy, detailing the collection, handling, and storage of personal data to ensure compliance with laws and protect individual rights.",
+    "important_context": [
+      "Covers compliance with the Data Protection Act 1998",
+      "Includes sections on purpose, scope, and data handling principles"
+    ]
+  }
+]

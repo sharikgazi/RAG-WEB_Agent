@@ -1,0 +1,86 @@
+[
+  {
+    "timestamp": "2026-05-22T19:09:18.124362+00:00",
+    "base_query": "What are the job roles related to data science that Amazon is hiring for?",
+    "refined_query": "What data science job roles is Amazon currently hiring for?",
+    "final_answer": "Below is a current snapshot (as of May 22, 2026) of data science\u2013related job roles that Amazon is actively hiring for, based on live listings and recent positions:\n\n---\n\n##  Active Data Science\u2013Related Roles at Amazon\n\nHere are several currently open data science positions found on Amazon\u2019s official job platform and reputable job aggregators:\n\n- **Data Scientist II, Forecasting, Demand Planning and Workforce Intelligence**  \n  Based in Karnataka (Bengaluru and Hyderabad, India), this role focuse",
+    "handler": "web_handler",
+    "score_percentage": 95,
+    "headline": "Amazon's Data Science Job Openings",
+    "summary": "Amazon is currently hiring for various data science roles, focusing on machine learning and analytics.",
+    "important_context": [
+      "Active roles include Data Scientist II in Karnataka.",
+      "Positions involve forecasting, risk modeling, and operational analytics."
+    ]
+  },
+  {
+    "timestamp": "2026-05-22T19:12:29.056031+00:00",
+    "base_query": "What are the data science job roles that Amazon is currently hiring for?",
+    "refined_query": "Can you provide details on the data science job openings at Amazon, including the focus areas?",
+    "final_answer": "Here are the details on the current data science job openings at Amazon, including their focus areas:\n\n1. **Data Scientist II, Forecasting, Demand Planning and Workforce Intelligence**  \n   - **Location**: Karnataka (Bengaluru and Hyderabad, India)  \n   - **Focus Areas**: Machine learning-driven forecasting, risk modeling, operational analytics, predictive modeling, anomaly detection, capacity planning, and cross-functional insights delivery.  \n   - **Link**: [Job Listing](https://www.amazon.job",
+    "handler": "rag_handler",
+    "score_percentage": 95,
+    "headline": "Amazon Data Science Job Openings",
+    "summary": "Amazon is hiring for various data science roles, focusing on areas like forecasting and management. Key positions include Data Scientist II and Data Science Manager.",
+    "important_context": [
+      "Roles available in India and the U.S.",
+      "Focus on machine learning and operational analytics"
+    ]
+  },
+  {
+    "timestamp": "2026-05-22T19:13:43.911495+00:00",
+    "base_query": "tell em the documenrts summary",
+    "refined_query": "Can you summarize the key points and roles from the uploaded documents and the indexed document library related to Amazon's data science job openings?",
+    "final_answer": "Amazon is currently hiring for various data science roles, focusing on several key areas. Here\u2019s a summary of the main roles and their focus areas:\n\n1. **Data Scientist II, Forecasting, Demand Planning and Workforce Intelligence**  \n   - **Focus**: Machine learning-driven forecasting, risk modeling, operational analytics, predictive modeling, anomaly detection, and capacity planning.\n\n2. **Data Science Manager, PXT Central Science**  \n   - **Focus**: Leading a team of economists, data scientists",
+    "handler": "rag_handler",
+    "score_percentage": 85,
+    "headline": "Amazon Data Science Roles Overview",
+    "summary": "Amazon is hiring for various data science positions, emphasizing machine learning, forecasting, and team leadership in data-driven decision-making.",
+    "important_context": [
+      "Roles include Data Scientist II, Data Science Manager, and Data Scientist for Long-Term Planning.",
+      "Focus areas include predictive modeling, causal inference, and operational analytics."
+    ]
+  },
+  {
+    "timestamp": "2026-05-22T19:14:55.693290+00:00",
+    "base_query": "I uploaded a document. Tell me the assignment and interview questions that can be asked.",
+    "refined_query": "Please provide the assignment details and potential interview questions based on the uploaded document.",
+    "final_answer": "I could not find this in the available sources.",
+    "handler": "rag_handler",
+    "score_percentage": 20,
+    "headline": "Document Review for Assignment and Interview Questions",
+    "summary": "The uploaded document did not contain specific assignment or interview questions. Further information may be needed.",
+    "important_context": [
+      "No relevant questions found in the document.",
+      "Consider providing additional context or details."
+    ]
+  },
+  {
+    "timestamp": "2026-05-22T19:16:13.312199+00:00",
+    "base_query": "tell me the assignment and interview questions that can be asked from the uploaded document",
+    "refined_query": "What assignment and interview questions can be derived from the uploaded document?",
+    "final_answer": "I could not find this in the available sources.",
+    "handler": "rag_handler",
+    "score_percentage": 20,
+    "headline": "Assignment and Interview Questions Inquiry",
+    "summary": "User requested information on assignment and interview questions from an uploaded document, but no relevant data was found.",
+    "important_context": [
+      "No relevant questions found in sources.",
+      "User uploaded a document for reference."
+    ]
+  },
+  {
+    "timestamp": "2026-05-22T19:17:21.430082+00:00",
+    "base_query": "tell me about celebael technolgies",
+    "refined_query": "Can you provide information on Celebael Technologies, including any relevant details from uploaded documents?",
+    "final_answer": "I could not find this in the available sources.",
+    "handler": "rag_handler",
+    "score_percentage": 20,
+    "headline": "Inquiry on Celebael Technologies",
+    "summary": "No information was found regarding Celebael Technologies in the available sources.",
+    "important_context": [
+      "No available data on Celebael Technologies",
+      "Query handled by rag_handler"
+    ]
+  }
+]

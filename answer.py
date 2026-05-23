@@ -1,6 +1,6 @@
 from typing import Dict, List, Optional
 
-from config import CHAT_MODEL, client
+from config import CHAT_MODEL, client, organization_context
 
 
 def build_context(chunks: List[Dict]) -> str:
@@ -31,7 +31,7 @@ def generate_answer_from_context(
         )
 
     prompt = f"""
-You are ACME Industries' Enterprise Policy & Compliance Assistant.
+You are an enterprise knowledge assistant.{organization_context()}
 
 {grounding_rule}
 
@@ -69,7 +69,7 @@ def generate_answer(
         query=query,
         context_chunks=retrieved_chunks,
         conversation_context=conversation_context,
-        source_label="retrieved policy documents",
+        source_label="retrieved organizational documents",
     )
 
 
@@ -81,8 +81,8 @@ def generate_chat_response(
         {
             "role": "system",
             "content": (
-                "You are a helpful compliance assistant for ACME Industries. "
-                "Answer general questions clearly. Do not invent internal policy details."
+                "You are a helpful enterprise assistant. "
+                "Answer general questions clearly. Do not invent details not supported by context."
             ),
         },
     ]
